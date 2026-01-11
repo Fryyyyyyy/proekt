@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Reservation System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a id="logo" href=""><h1 class="logo"> SportsReserve</h1></a>
+            <nav>
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="en">🇬🇧</button>
+                    <button class="lang-btn" data-lang="bg">🇧🇬</button>
+                </div>
+                <span class="user-name" id="userName" style="display:none;"></span>
+                <div id="navButtons"></div>
+            </nav>
+        </div>
+    </header>
+ 
+    <main id="homePage" class="page active">
+        <section class="hero">
+            <div class="container">
+                <h2 data-i18n="hero-title">Reserve Sports Equipment & Halls</h2>
+                <p data-i18n="hero-desc">Book your favorite sports facilities with ease. Available 24/7 online booking system.</p>
+                <button onclick="showPage('registerPage')" class="btn-primary btn-large" data-i18n="get-started">Get Started</button>
+            </div>
+        </section>
+        <section class="features">
+            <div class="container">
+                <h3 data-i18n="features-title">Features</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h4 data-i18n="feature-calendar">Calendar View</h4>
+                        <p data-i18n="feature-calendar-desc">See available dates and times at a glance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✅</div>
+                        <h4 data-i18n="feature-confirm">Instant Confirmation</h4>
+                        <p data-i18n="feature-confirm-desc">Get immediate confirmation for your reservations</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h4 data-i18n="feature-secure">Secure System</h4>
+                        <p data-i18n="feature-secure-desc">Your data is protected and secure</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <main id="loginPage" class="page">
+        <div class="auth-page">
+            <div class="container">
+                <div class="auth-card">
+                    <h2 data-i18n="login-title">Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email" data-i18n="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" data-i18n="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full" data-i18n="login-btn">Login</button>
+                        <p class="auth-link">
+                            <span data-i18n="no-account">Don't have an account?</span>
+                            <a href="#" onclick="showPage('registerPage'); return false;" data-i18n="register-link">Register here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+ 
+    <main id="registerPage" class="page">
+        <div class="auth-page">
+            <div class="container">
+                <div class="auth-card">
+                    <h2 data-i18n="register-title">Create Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="reg-name" data-i18n="name">Full Name</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email" data-i18n="email">Email</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password" data-i18n="password">Password</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-role" data-i18n="role">Role</label>
+                            <select id="reg-role" required>
+                                <option value="user" data-i18n="role-user">Casual User</option>
+                                <option value="admin" data-i18n="role-admin">Admin</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full" data-i18n="register-btn">Register</button>
+                        <p class="auth-link">
+                            <span data-i18n="have-account">Already have an account?</span>
+                            <a href="#" onclick="showPage('loginPage'); return false;" data-i18n="login-link">Login here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+ 
+    <main id="dashboardPage" class="page">
+        <div class="container">
+            <h2 data-i18n="dashboard-title">Make a Reservation</h2>
+            <div class="reservation-form">
+                <form id="reservationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-type" data-i18n="res-type">Reservation Type</label>
+                            <select id="res-type" required>
+                                <option value="hall" data-i18n="hall">Hall</option>
+                                <option value="equipment" data-i18n="equipment">Equipment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-item" data-i18n="res-item">Item</label>
+                            <select id="res-item" required>
+                                <option value="basketball-hall" data-i18n="basketball-hall">Basketball Hall</option>
+                                <option value="tennis-hall" data-i18n="tennis-hall">Tennis Hall</option>
+                                <option value="football-equipment" data-i18n="football-equipment">Football Equipment</option>
+                                <option value="basketball-equipment" data-i18n="basketball-equipment">Basketball Equipment</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-date" data-i18n="res-date">Date</label>
+                            <input type="date" id="res-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-time" data-i18n="res-time">Time</label>
+                            <input type="time" id="res-time" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" data-i18n="reserve-btn">Reserve</button>
+                </form>
+            </div>
+            <div class="calendar-section">
+                <h3 data-i18n="calendar-title">Availability Calendar</h3>
+                <div class="calendar" id="calendar"></div>
+                <div class="legend">
+                    <span class="legend-item"><span class="legend-box free"></span> <span data-i18n="free">Free</span></span>
+                    <span class="legend-item"><span class="legend-box busy"></span> <span data-i18n="busy">Busy</span></span>
+                </div>
+            </div>
+            <div class="my-reservations">
+                <h3 data-i18n="my-reservations">My Reservations</h3>
+                <div id="reservationsList"></div>
+            </div>
+        </div>
+    </main>
+ 
+    <main id="adminPage" class="page">
+        <div class="container">
+            <h2 data-i18n="admin-title">Admin Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 data-i18n="total-reservations">Total Reservations</h3>
+                    <p class="stat-number" id="totalReservations">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="active-users">Active Users</h3>
+                    <p class="stat-number" id="activeUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="busy-slots">Busy Time Slots</h3>
+                    <p class="stat-number" id="busySlots">0</p>
+                </div>
+            </div>
+            <div class="admin-section">
+                <h3 data-i18n="all-reservations">All Reservations</h3>
+                <div id="allReservations"></div>
+            </div>
+        </div>
+    </main>
+ 
+    <main id="confirmationPage" class="page">
+        <div class="confirmation-page">
+            <div class="container">
+                <div class="confirmation-card">
+                    <div class="confirmation-icon">✅</div>
+                    <h2 data-i18n="confirmed">Reservation Confirmed!</h2>
+                    <div id="confirmationDetails"></div>
+                    <button onclick="checkUserAndRedirect()" class="btn-primary" data-i18n="back-dashboard">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </main>
+ 
+    <footer>
+        <div class="container">
+            <p data-i18n="footer-text">&copy; 2024 SportsReserve. All rights reserved.</p>
+        </div>
+    </footer>
+ 
+    <script>
+        const translations = {
+            en: {
+                'login': 'Login', 'register': 'Register', 'logout': 'Logout', 'home': 'Home',
+                'hero-title': 'Reserve Sports Equipment & Halls',
+                'hero-desc': 'Book your favorite sports facilities with ease. Available 24/7 online booking system.',
+                'get-started': 'Get Started', 'features-title': 'Features',
+                'feature-calendar': 'Calendar View', 'feature-calendar-desc': 'See available dates and times at a glance',
+                'feature-confirm': 'Instant Confirmation', 'feature-confirm-desc': 'Get immediate confirmation for your reservations',
+                'feature-secure': 'Secure System', 'feature-secure-desc': 'Your data is protected and secure',
+                'footer-text': '© 2024 SportsReserve. All rights reserved.',
+                'login-title': 'Login', 'email': 'Email', 'password': 'Password', 'login-btn': 'Login',
+                'no-account': "Don't have an account?", 'register-link': 'Register here',
+                'register-title': 'Create Account', 'name': 'Full Name', 'role': 'Role',
+                'role-user': 'Casual User', 'role-admin': 'Admin', 'register-btn': 'Register',
+                'have-account': 'Already have an account?', 'login-link': 'Login here',
+                'dashboard-title': 'Make a Reservation', 'res-type': 'Reservation Type',
+                'hall': 'Hall', 'equipment': 'Equipment', 'res-item': 'Item',
+                'basketball-hall': 'Basketball Hall', 'tennis-hall': 'Tennis Hall',
+                'football-equipment': 'Football Equipment', 'basketball-equipment': 'Basketball Equipment',
+                'res-date': 'Date', 'res-time': 'Time', 'reserve-btn': 'Reserve',
+                'calendar-title': 'Availability Calendar', 'free': 'Free', 'busy': 'Busy',
+                'my-reservations': 'My Reservations', 'no-reservations': 'No reservations yet',
+                'admin-title': 'Admin Dashboard', 'total-reservations': 'Total Reservations',
+                'active-users': 'Active Users', 'busy-slots': 'Busy Time Slots',
+                'all-reservations': 'All Reservations', 'confirmed': 'Reservation Confirmed!',
+                'back-dashboard': 'Back to Dashboard', 'item-label': 'Item:', 'date-label': 'Date:',
+                'time-label': 'Time:', 'status-label': 'Status:'
+            },
+            bg: {
+                'login': 'Вход', 'register': 'Регистрация', 'logout': 'Изход', 'home': 'Начало',
+                'hero-title': 'Резервиране на Спортно Оборудване и Зали',
+                'hero-desc': 'Резервирайте любимите си спортни съоръжения лесно. Достъпна система за онлайн резервации 24/7.',
+                'get-started': 'Започнете', 'features-title': 'Възможности',
+                'feature-calendar': 'Календарен Изглед', 'feature-calendar-desc': 'Вижте наличните дати и часове на пръв поглед',
+                'feature-confirm': 'Моментално Потвърждение', 'feature-confirm-desc': 'Получете незабавно потвърждение за вашите резервации',
+                'feature-secure': 'Сигурна Система', 'feature-secure-desc': 'Вашите данни са защитени и сигурни',
+                'footer-text': '© 2024 SportsReserve. Всички права запазени.',
+                'login-title': 'Вход', 'email': 'Имейл', 'password': 'Парола', 'login-btn': 'Вход',
+                'no-account': 'Нямате акаунт?', 'register-link': 'Регистрирайте се тук',
+                'register-title': 'Създаване на Акаунт', 'name': 'Пълно Име', 'role': 'Роля',
+                'role-user': 'Обикновен Потребител', 'role-admin': 'Администратор', 'register-btn': 'Регистрация',
+                'have-account': 'Вече имате акаунт?', 'login-link': 'Влезте тук',
+                'dashboard-title': 'Направете Резервация', 'res-type': 'Тип Резервация',
+                'hall': 'Зала', 'equipment': 'Оборудване', 'res-item': 'Предмет',
+                'basketball-hall': 'Баскетболна Зала', 'tennis-hall': 'Тенис Зала',
+                'football-equipment': 'Футболно Оборудване', 'basketball-equipment': 'Баскетболно Оборудване',
+                'res-date': 'Дата', 'res-time': 'Час', 'reserve-btn': 'Резервирай',
+                'calendar-title': 'Календар на Наличност', 'free': 'Свободно', 'busy': 'Заето',
+                'my-reservations': 'Моите Резервации', 'no-reservations': 'Все още няма резервации',
+                'admin-title': 'Администраторски Панел', 'total-reservations': 'Общо Резервации',
+                'active-users': 'Активни Потребители', 'busy-slots': 'Заети Часове',
+                'all-reservations': 'Всички Резервации', 'confirmed': 'Резервацията е Потвърдена!',
+                'back-dashboard': 'Обратно към Таблото', 'item-label': 'Предмет:', 'date-label': 'Дата:',
+                'time-label': 'Час:', 'status-label': 'Статус:'
+            }
+        };
+ 
+        let currentLang = localStorage.getItem('language') || 'en';
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        let currentReservation = null;
+ 
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            updateNav();
+            if (pageId === 'dashboardPage') initDashboard();
+            if (pageId === 'adminPage') initAdmin();
+            if (pageId === 'confirmationPage') showConfirmation();
+        }
+ 
+        function updateNav() {
+            const navButtons = document.getElementById('navButtons');
+            const userName = document.getElementById('userName');
+ 
+            if (currentUser) {
+                userName.textContent = currentUser.name;
+                userName.style.display = 'inline';
+                navButtons.innerHTML = `<button onclick="logout()" class="btn-secondary" data-i18n="logout">Logout</button>`;
+            } else {
+                userName.style.display = 'none';
+                navButtons.innerHTML = `
+                    <button onclick="showPage('loginPage')" class="btn-primary" data-i18n="login">Login</button>
+                    <button onclick="showPage('registerPage')" class="btn-secondary" data-i18n="register">Register</button>
+                `;
+            }
+            translatePage();
+        }
+ 
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentLang = this.dataset.lang;
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                localStorage.setItem('language', currentLang);
+                translatePage();
+            });
+        });
+ 
+        function translatePage() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+        }
+ 
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+ 
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showPage(user.role === 'admin' ? 'adminPage' : 'dashboardPage');
+            } else {
+                alert(currentLang === 'bg' ? 'Грешен имейл или парола!' : 'Invalid email or password!');
+            }
+        });
+ 
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+ 
+            if (users.find(u => u.email === email)) {
+                alert(currentLang === 'bg' ? 'Имейлът вече е регистриран!' : 'Email already registered!');
+                return;
+            }
+ 
+            const newUser = { name, email, password, role };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            alert(currentLang === 'bg' ? 'Регистрацията е успешна!' : 'Registration successful!');
+            showPage(role === 'admin' ? 'adminPage' : 'dashboardPage');
+        });
+ 
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showPage('homePage');
+        }
+ 
+        function initDashboard() {
+            if (!currentUser) { showPage('loginPage'); return; }
+            generateCalendar();
+            loadReservations();
+        }
+ 
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            const today = new Date();
+            const month = today.getMonth();
+            const year = today.getFullYear();
+            let html = '<div class="calendar-grid">';
+            for (let day = 1; day <= 31; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayReservations = reservations.filter(r => r.date === dateStr);
+                const isBusy = dayReservations.length > 0;
+                html += `<div class="calendar-day ${isBusy ? 'busy' : 'free'}" data-date="${dateStr}">${day}</div>`;
+            }
+            html += '</div>';
+            calendar.innerHTML = html;
+        }
+ 
+        function loadReservations() {
+            const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            const userReservations = reservations.filter(r => r.userId === currentUser.email);
+            const list = document.getElementById('reservationsList');
+ 
+            if (userReservations.length === 0) {
+                list.innerHTML = `<p data-i18n="no-reservations">No reservations yet</p>`;
+            } else {
+                list.innerHTML = userReservations.map(r => `
+                    <div class="reservation-card">
+                        <div>
+                            <h4>${r.item}</h4>
+                            <p>${r.date} at ${r.time}</p>
+                        </div>
+                        <span class="status confirmed">${currentLang === 'bg' ? 'Потвърдено' : 'Confirmed'}</span>
+                    </div>
+                `).join('');
+            }
+            translatePage();
+        }
+ 
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const type = document.getElementById('res-type').value;
+            const item = document.getElementById('res-item').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            const conflict = reservations.find(r => r.date === date && r.time === time && r.item === item);
+ 
+            if (conflict) {
+                alert(currentLang === 'bg' ? 'Този час е вече зает!' : 'This time slot is already booked!');
+                return;
+            }
+ 
+            const reservation = { id: Date.now(), userId: currentUser.email, type, item, date, time, status: 'confirmed' };
+            reservations.push(reservation);
+            localStorage.setItem('reservations', JSON.stringify(reservations));
+            currentReservation = reservation;
+            showPage('confirmationPage');
+        });
+ 
+        function initAdmin() {
+            if (!currentUser || currentUser.role !== 'admin') { showPage('loginPage'); return; }
+            loadStatistics();
+        }
+ 
+        function loadStatistics() {
+            const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+ 
+            document.getElementById('totalReservations').textContent = reservations.length;
+            document.getElementById('activeUsers').textContent = users.length;
+            const uniqueSlots = new Set(reservations.map(r => `${r.date}-${r.time}`));
+            document.getElementById('busySlots').textContent = uniqueSlots.size;
+ 
+            const allResDiv = document.getElementById('allReservations');
+            if (reservations.length === 0) {
+                allResDiv.innerHTML = '<p>' + (currentLang === 'bg' ? 'Все още няма резервации' : 'No reservations yet') + '</p>';
+            } else {
+                allResDiv.innerHTML = reservations.map(r => {
+                    const user = users.find(u => u.email === r.userId);
+                    return `
+                        <div class="reservation-card">
+                            <div>
+                                <h4>${r.item}</h4>
+                                <p>${currentLang === 'bg' ? 'Потребител' : 'User'}: ${user ? user.name : r.userId}</p>
+                                <p>${r.date} at ${r.time}</p>
+                            </div>
+                            <span class="status confirmed">${r.status}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+ 
+        function showConfirmation() {
+            if (currentReservation) {
+                document.getElementById('confirmationDetails').innerHTML = `
+                    <p><strong data-i18n="item-label">Item:</strong> ${currentReservation.item}</p>
+                    <p><strong data-i18n="date-label">Date:</strong> ${currentReservation.date}</p>
+                    <p><strong data-i18n="time-label">Time:</strong> ${currentReservation.time}</p>
+                    <p><strong data-i18n="status-label">Status:</strong> ${currentReservation.status}</p>
+                `;
+                translatePage();
+            }
+        }
+ 
+        function checkUserAndRedirect() {
+            if (currentUser) {
+                showPage(currentUser.role === 'admin' ? 'adminPage' : 'dashboardPage');
+            } else {
+                showPage('loginPage');
+            }
+        }
+ 
+        if (currentLang === 'bg') document.querySelector('.lang-btn[data-lang="bg"]').click();
+        updateNav();
+        translatePage();
+ 
+        if (currentUser) {
+            showPage(currentUser.role === 'admin' ? 'adminPage' : 'dashboardPage');
+        }
+    </script>
+</body>
+</html>
